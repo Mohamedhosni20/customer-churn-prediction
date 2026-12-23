@@ -1,10 +1,6 @@
-# ============================================================
-# Part 3 of 6 - EDA correlation heatmap + features/target split + preprocessing pipeline
+# Part 3 - Correlation heatmap, features/target split, preprocessing pipeline
 # Owner: Mariam
-# Run order: needs parts 1-2 to run first (shared variables).
-# ============================================================
 
-# %%
 # Correlations among numeric features and the churn target
 df_corr = df.copy()
 df_corr['ChurnFlag'] = df_corr['Churn'].map({'No': 0, 'Yes': 1})
@@ -24,10 +20,6 @@ plt.title('Correlation Heatmap')
 plt.tight_layout()
 plt.show()
 
-# %% [markdown]
-# #Preparing Features and Target
-
-# %%
 # Encode the target as 1 = churned and 0 = stayed
 X = df.drop(columns=['Churn'])
 y = df['Churn'].map({'No': 0, 'Yes': 1})
@@ -42,7 +34,6 @@ categorical_features = X_train.select_dtypes(exclude=['number']).columns.tolist(
 print('Numeric features:', numeric_features)
 print('Categorical features:', categorical_features)
 
-# %%
 # Impute missing values, scale numeric features, and one-hot encode categories
 numeric_features = X_train.select_dtypes(include=['number']).columns.tolist()
 categorical_features = X_train.select_dtypes(exclude=['number']).columns.tolist()
