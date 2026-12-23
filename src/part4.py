@@ -1,14 +1,7 @@
-# ============================================================
-# Part 4 of 6 - Define, train and compare classification models
+# Part 4 - Model definitions, training and comparison (includes Random Forest)
 # Owner: Hanna
-# Run order: needs parts 1-3 to run first (shared variables).
-# ============================================================
 
-# %% [markdown]
-# #Classification Models
-
-# %%
-# Course models plus XGBoost as the upgraded tree-based bonus model
+# Course models plus Random Forest and XGBoost as tree-based bonus models
 # DummyClassifier is included only as a simple baseline
 #في الأول بنحسب وزن فئة العملاء اللي تركوا الخدمة
 positive_count = y_train.sum()
@@ -20,6 +13,12 @@ models = {
     'Logistic Regression': LogisticRegression(max_iter=2000, class_weight='balanced'),
     'Decision Tree': DecisionTreeClassifier(class_weight='balanced', criterion='entropy', random_state=42),
     'Naive Bayes': GaussianNB(),
+    # Random Forest: many decision trees, each trained on a random sample, then they vote
+    'Random Forest (Bonus)': RandomForestClassifier(
+        n_estimators=200,
+        class_weight='balanced',
+        random_state=42
+    ),
     'XGBoost (Bonus)': XGBClassifier(
         eval_metric='logloss',
         scale_pos_weight=churn_weight,
@@ -28,7 +27,6 @@ models = {
     )
 }
 
-# %%
 # Train and compare models using the same preprocessing and training split
 results = []
 trained_models = {}
@@ -49,9 +47,8 @@ for name, model in models.items():
     trained_models[name] = model_pipeline
 
 results_df = pd.DataFrame(results).sort_values('F1-Score', ascending=False)
-results_df
+print(results_df)
 
-# %%
 # Compare model scores visually
 results_long = results_df.melt(id_vars='Model', var_name='Metric', value_name='Score')
 plt.figure(figsize=(14, 6))
