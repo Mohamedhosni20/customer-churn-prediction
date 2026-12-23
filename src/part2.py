@@ -1,10 +1,6 @@
-# ============================================================
-# Part 2 of 6 - EDA: churn by contract and by customer categories
+# Part 2 - EDA: churn by contract and by customer categories
 # Owner: 3wad
-# Run order: needs part 1 to run first.
-# ============================================================
 
-# %%
 # Compare churn across contract types
 plt.figure(figsize=(9, 5))
 sns.countplot(data=df, x='Contract', hue='Churn', palette='Set2')
@@ -14,7 +10,6 @@ plt.ylabel('Number of Customers')
 plt.xticks(rotation=15)
 plt.show()
 
-# %%
 # Compare churn rates across important customer categories
 category_features = [
     'Contract',
