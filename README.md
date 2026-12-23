@@ -56,6 +56,7 @@ Or in Google Colab / Jupyter: paste each part into its own cell, in order.
 - Decision Tree
 - Naive Bayes
 - XGBoost (bonus model)
+- Random Forest (bonus model)
 
 ## Workflow
 
