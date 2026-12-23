@@ -7,7 +7,7 @@ We clean and explore the data, compare five classification models (Logistic Regr
 ## Notebook
 
 The project notebook on Google Colab:
-https://colab.research.google.com/drive/1v7Yq2ICWvU0QR0KyTkRyQ4ctbN08owYB?usp=sharing
+https://colab.research.google.com/drive/1fXJFx0a_G9l4yqm3Fqd21y0whDG6N-yF?usp=sharing
 
 ## Team
 
